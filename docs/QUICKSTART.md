@@ -1,0 +1,62 @@
+# Quick start
+
+## 1. Declare the launcher activity
+
+In the app's `AndroidManifest.xml`, inside `<application>`:
+
+```xml
+<activity
+    android:name="com.bansify.wrap.BansifyLauncherActivity"
+    android:exported="true"
+    android:launchMode="singleTask"
+    android:theme="@style/BansifyWrap.Splash">
+
+    <!-- The page the wrapper opens. -->
+    <meta-data
+        android:name="android.support.customtabs.trusted.DEFAULT_URL"
+        android:value="https://accounts.bansify.com/" />
+
+    <!-- Optional: how long the launch screen stays up (default 700 ms). -->
+    <meta-data
+        android:name="com.bansify.wrap.SPLASH_DURATION_MS"
+        android:value="700" />
+
+    <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+    </intent-filter>
+
+    <intent-filter>
+        <action android:name="android.intent.action.VIEW" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <category android:name="android.intent.category.BROWSABLE" />
+        <data android:scheme="https" android:host="accounts.bansify.com" />
+    </intent-filter>
+</activity>
+```
+
+## 2. Set the two optional lines
+
+In the app's `res/values/strings.xml` (a blank value hides the line):
+
+```xml
+<string name="bansify_wrap_tagline">India\'s Accounts</string>
+<string name="bansify_wrap_credit">Made In India By Bansify</string>
+```
+
+Colours live in `res/values/bansify_wrap.xml` in the library; override any of
+them in the app's own `values/` file with the same name.
+
+## 3. Digital Asset Links are still required
+
+The toolbar disappears only when the site publishes `assetlinks.json` with the
+app's package name and the SHA-256 of the **release** certificate. Without it,
+the wrapper opens as a normal Custom Tab with a toolbar — that is Chrome's
+behaviour, not a bug in this library.
+
+## What the library does not do
+
+- It does not generate `assetlinks.json` yet.
+- It does not build or sign APKs; that stays in each app's workflow.
+- It does not wrap WebView. It launches a Trusted Web Activity, or a Custom Tab
+  when the site cannot be verified.
