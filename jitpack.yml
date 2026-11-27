@@ -1,0 +1,5 @@
+jdk:
+  - openjdk17
+# The Gradle project lives in android/, so JitPack must build from there.
+install:
+  - cd android && gradle :lib:publishToMavenLocal -x test --no-daemon --stacktrace

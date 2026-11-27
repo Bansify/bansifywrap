@@ -1,6 +1,9 @@
+import org.gradle.api.publish.maven.MavenPublication
+
 plugins {
     id("com.android.library")
     id("org.jetbrains.kotlin.android")
+    id("maven-publish")
 }
 
 android {
@@ -37,4 +40,19 @@ dependencies {
     implementation("androidx.core:core-ktx:1.13.1")
     // LauncherActivity is an AppCompatActivity, so the splash theme must be AppCompat.
     implementation("androidx.appcompat:appcompat:1.7.0")
+}
+
+// JitPack publishes whatever tag was requested; the version string below is
+// only a fallback so a local publishToMavenLocal also works.
+afterEvaluate {
+    publishing {
+        publications {
+            create<MavenPublication>("release") {
+                from(components["release"])
+                groupId = "com.github.Bansify"
+                artifactId = "bansifywrap"
+                version = System.getenv("VERSION_NAME") ?: "1.0.0"
+            }
+        }
+    }
 }
