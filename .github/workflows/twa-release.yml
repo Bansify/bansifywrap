@@ -13,7 +13,8 @@ name: TWA release (reusable)
 #       secrets: inherit
 #
 # `secrets: inherit` passes the four organisation signing secrets
-# (TWA_KEYSTORE_BASE64, TWA_KEYSTORE_PASSWORD, TWA_KEY_ALIAS, TWA_KEY_PASSWORD).
+# (ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS,
+# ANDROID_KEY_PASSWORD). One master key signs every Bansify app.
 
 on:
   workflow_call:
@@ -91,19 +92,19 @@ jobs:
 
       - name: Prepare Release Keystore
         env:
-          KEYSTORE_B64: ${{ secrets.TWA_KEYSTORE_BASE64 }}
-          KEYSTORE_PASS: ${{ secrets.TWA_KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.TWA_KEY_ALIAS }}
-          KEY_PASS: ${{ secrets.TWA_KEY_PASSWORD }}
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           # No fallback keystore is ever generated: a throwaway key would change
           # the signing certificate, break assetlinks.json and Play Store
           # updates. Missing secrets must stop the run.
           MISSING=""
-          [ -n "$KEYSTORE_B64" ]   || MISSING="$MISSING TWA_KEYSTORE_BASE64"
-          [ -n "$KEYSTORE_PASS" ]  || MISSING="$MISSING TWA_KEYSTORE_PASSWORD"
-          [ -n "$KEY_ALIAS" ]      || MISSING="$MISSING TWA_KEY_ALIAS"
-          [ -n "$KEY_PASS" ]       || MISSING="$MISSING TWA_KEY_PASSWORD"
+          [ -n "$KEYSTORE_B64" ]   || MISSING="$MISSING ANDROID_KEYSTORE_BASE64"
+          [ -n "$KEYSTORE_PASS" ]  || MISSING="$MISSING ANDROID_KEYSTORE_PASSWORD"
+          [ -n "$KEY_ALIAS" ]      || MISSING="$MISSING ANDROID_KEY_ALIAS"
+          [ -n "$KEY_PASS" ]       || MISSING="$MISSING ANDROID_KEY_PASSWORD"
           if [ -n "$MISSING" ]; then
             echo "::error title=Missing signing secrets::Set these at organisation level (Bansify -> Settings -> Secrets -> Organisation) so every app repo inherits them:$MISSING"
             exit 1
