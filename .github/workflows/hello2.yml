@@ -1,0 +1,14 @@
+name: Hello 2 (input smoke test)
+
+on:
+  workflow_call:
+    inputs:
+      app_slug:
+        required: true
+        type: string
+
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "got ${{ inputs.app_slug }}"
