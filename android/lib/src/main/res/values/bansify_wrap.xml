@@ -11,6 +11,10 @@
     <string name="bansify_wrap_tagline"></string>
     <string name="bansify_wrap_credit"></string>
 
+    <!-- Shown only when VERSION_URL reports a higher minimumVersionCode. -->
+    <string name="bansify_wrap_update_message">A newer version of this app is required to continue.</string>
+    <string name="bansify_wrap_update_button">Update</string>
+
     <style name="BansifyWrap.Splash" parent="Theme.AppCompat.NoActionBar">
         <item name="android:windowBackground">@color/bansify_wrap_splash_background</item>
         <item name="android:statusBarColor">@color/bansify_wrap_splash_background</item>

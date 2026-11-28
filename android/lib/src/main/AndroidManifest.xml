@@ -1,4 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The library declares no components. The app declares BansifyLauncherActivity
-     itself so it can supply DEFAULT_URL and its own launcher intent filter. -->
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" />
+<!-- The library declares only its optional WebView fallback. The app declares
+     BansifyLauncherActivity itself so it can supply DEFAULT_URL and its own
+     launcher intent filter. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application>
+        <activity
+            android:name="com.bansify.wrap.BansifyWebViewActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:exported="false" />
+    </application>
+</manifest>
