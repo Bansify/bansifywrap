@@ -43,7 +43,7 @@ calls the shared release workflow from a ten-line `.github/workflows/build-twa.y
 | --- | --- |
 | `android.support.customtabs.trusted.DEFAULT_URL` | The page to open (required) |
 | `com.bansify.wrap.SPLASH_DURATION_MS` | Launch screen duration, default 700 |
-| `com.bansify.wrap.VERSION_URL` | https JSON `{"minVersionCode": N}`; older installs get an update screen |
+| `com.bansify.wrap.VERSION_URL` | https JSON `{"minVersionCode": N}`; older installs get an update screen ([docs](docs/VERSION_GATE.md)) |
 | `com.bansify.wrap.STORE_URL` | Play Store link used by that screen |
 | `com.bansify.wrap.FALLBACK` | `customtab` (default) or `webview` when no TWA browser exists |
 
