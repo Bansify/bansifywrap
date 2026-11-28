@@ -118,7 +118,7 @@ jobs:
           # The alias must really exist in the keystore, otherwise signing fails
           # later with a confusing message.
           if ! keytool -list -keystore android.keystore -storepass "$KS_PASS" -alias "$K_ALIAS" > /dev/null 2>&1; then
-            echo "::error title=Wrong alias::Alias '$K_ALIAS' (TWA_KEY_ALIAS) is not present in TWA_KEYSTORE_BASE64, or TWA_KEYSTORE_PASSWORD is wrong."
+            echo "::error title=Wrong alias::Alias '$K_ALIAS' (ANDROID_KEY_ALIAS) is not present in ANDROID_KEYSTORE_BASE64, or ANDROID_KEYSTORE_PASSWORD is wrong."
             exit 1
           fi
           echo "KS_PASS=${KS_PASS}" >> "$GITHUB_ENV"
