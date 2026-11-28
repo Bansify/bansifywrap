@@ -1,5 +1,13 @@
 name: TWA release (reusable)
 
+# The caller must grant the permission this workflow needs, otherwise GitHub
+# refuses to start the run before any job exists:
+#
+#   permissions:
+#     contents: write
+#
+# and call it with `secrets: inherit` so the four signing secrets arrive.
+
 on:
   workflow_call:
     inputs:
