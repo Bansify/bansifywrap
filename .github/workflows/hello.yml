@@ -1,0 +1,10 @@
+name: Hello (reusable smoke test)
+
+on:
+  workflow_call:
+
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "reusable workflow reached"
