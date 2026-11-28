@@ -1,21 +1,5 @@
 name: TWA release (reusable)
 
-# Called by each app repository. The caller keeps a ten-line workflow and this
-# file owns the build, the signing and the release.
-#
-#   jobs:
-#     release:
-#       uses: Bansify/bansifywrap/.github/workflows/twa-release.yml@main
-#       with:
-#         app_slug: accounts
-#         version_name: ${{ inputs.version_name }}
-#         version_code: ${{ inputs.version_code }}
-#       secrets: inherit
-#
-# `secrets: inherit` passes the four organisation signing secrets
-# (ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS,
-# ANDROID_KEY_PASSWORD). One master key signs every Bansify app.
-
 on:
   workflow_call:
     inputs:
