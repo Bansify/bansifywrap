@@ -25,7 +25,34 @@ open class BansifyLauncherActivity : LauncherActivity() {
     private val handler = Handler(Looper.getMainLooper())
     private val launchRunnable = Runnable { launchWhenReady() }
 
+    /** True when the launcher icon re-entered this Activity while it was stopped. */
+    private var reenteredFromLauncher = false
+
     override fun shouldLaunchImmediately(): Boolean = false
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        reenteredFromLauncher = true
+    }
+
+    /**
+     * [LauncherActivity] finishes itself here ("the user closed the Trusted Web Activity
+     * and ended up here"). That is right after a Back press inside the TWA, but wrong when
+     * the launcher icon brings the task back and the browser Activity was destroyed in the
+     * background: the task closes, nothing opens, and the icon looks dead for a tap or two
+     * until the process is recreated. When the icon is what brought us back, open the TWA
+     * again instead of closing.
+     */
+    override fun onRestart() {
+        if (reenteredFromLauncher) {
+            reenteredFromLauncher = false
+            // Deliberately not calling super: it would finish the Activity.
+            handler.post(launchRunnable)
+            return
+        }
+        super.onRestart()
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

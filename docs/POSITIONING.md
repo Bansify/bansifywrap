@@ -97,6 +97,14 @@ launcher tap
 The splash is shown once per process, not once per Activity, so a rotation or a
 recreated Activity never replays it.
 
+**Coming back from the background.** `LauncherActivity` finishes itself in
+`onRestart()` — "the user closed the Trusted Web Activity and ended up here" —
+which is right after a Back press inside the TWA, but wrong when the launcher
+icon brings the task back and the browser Activity was destroyed while the app
+was in the background: the task closes and the icon looks dead for a tap or two.
+`BansifyLauncherActivity` overrides `onNewIntent` and `onRestart` to tell the two
+apart, and reopens the TWA when the icon was what brought the app back.
+
 ## The launch screen, exactly
 
 Settled, so a redesign is a deliberate decision rather than a drift:
