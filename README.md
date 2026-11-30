@@ -21,7 +21,7 @@ only carries its identity: package name, launch URL, icons and a few strings.
 ```
 android/lib/      com.bansify.wrap — the library apps depend on
 tools/            assetlinks.mjs (generate), doctor.mjs (verify a live origin)
-docs/             usage notes
+docs/             usage notes, the Bubblewrap comparison, and why this exists
 .github/          CI for the library, and the reusable TWA release workflow
 ```
 
@@ -59,10 +59,21 @@ node tools/doctor.mjs --host drive.bansify.com \
   --package com.bansify.drive --fingerprint 0D:B3:70:E9:...:3B:AF
 ```
 
+## Docs
+
+- [docs/POSITIONING.md](docs/POSITIONING.md) — aim, motive, position, non-goals,
+  open gaps. Read this first.
+- [docs/BUBBLEWRAP.md](docs/BUBBLEWRAP.md) — how this differs from Bubblewrap,
+  feature by feature, and when Bubblewrap is still the right tool.
+- [docs/QUICKSTART.md](docs/QUICKSTART.md) — wiring a new app.
+- [docs/VERSION_GATE.md](docs/VERSION_GATE.md) — forcing updates on old installs.
+- [docs/README.md](docs/README.md) — index of the folder.
+
 ## Status
 
 Apps on 1.1.0: `accounts`, `mail`, `pay`, `ai`, `gitplus`.
 Not migrated yet: `meet` (no icon asset in the repo), `drive` (repository is
 archived), `store`, `files`, `docs` (no wrapper app planned yet).
 
-Not built yet: a CLI (`bansifywrap init`), a license, and public documentation.
+Not built yet: a CLI (`bansifywrap init`) and a license. The public
+documentation now lives in [`docs/`](docs/README.md).

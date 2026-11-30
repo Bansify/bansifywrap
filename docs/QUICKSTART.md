@@ -56,7 +56,10 @@ behaviour, not a bug in this library.
 
 ## What the library does not do
 
-- It does not generate `assetlinks.json` yet.
-- It does not build or sign APKs; that stays in each app's workflow.
-- It does not wrap WebView. It launches a Trusted Web Activity, or a Custom Tab
-  when the site cannot be verified.
+- It does not write `assetlinks.json` into your repo; `tools/assetlinks.mjs`
+  prints or writes it, and you commit it to the origin.
+- It does not build or sign APKs; that stays in the reusable release workflow
+  (`twa-release.yml`) or in each app's own workflow.
+- It does not wrap WebView by default. It launches a Trusted Web Activity, or a
+  Custom Tab when the site cannot be verified; the in-app WebView is opt-in
+  through `com.bansify.wrap.FALLBACK`.
