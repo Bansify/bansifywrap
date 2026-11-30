@@ -1,0 +1,59 @@
+name: JitPack check
+
+# JitPack builds a tag on the first request for it and answers 404 until that
+# build finishes, which shows up in an app repo as "Could not find
+# com.github.Bansify:bansifywrap:<version>". This workflow asks JitPack directly
+# so the state of a release is visible here instead of in a failed app build.
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ '*' ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Is the tag on JitPack yet?
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Resolve the version to check
+        id: version
+        run: |
+          # A tag push is checked directly; a push to main checks the newest tag,
+          # falling back to the version the library publishes as.
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            VERSION="${GITHUB_REF_NAME}"
+          else
+            VERSION=$(git describe --tags --abbrev=0 2>/dev/null || true)
+          fi
+          if [ -z "$VERSION" ]; then
+            VERSION=$(grep -oE 'VERSION_NAME"\) \?: "[0-9.]+"' android/lib/build.gradle.kts | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1)
+          fi
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "### bansifywrap ${VERSION}" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Ask JitPack for the artifact
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          URL="https://jitpack.io/com/github/Bansify/bansifywrap/${VERSION}/bansifywrap-${VERSION}.pom"
+          for attempt in $(seq 1 40); do
+            CODE=$(curl -s -o /dev/null -w '%{http_code}' "$URL" || echo 000)
+            if [ "$CODE" = "200" ]; then
+              echo "JitPack serves bansifywrap ${VERSION} (attempt ${attempt})." | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            echo "attempt ${attempt}: HTTP ${CODE} — waiting 15s"
+            sleep 15
+          done
+          echo "JitPack does not serve bansifywrap ${VERSION} yet. Build log: https://jitpack.io/#Bansify/bansifywrap/${VERSION}" | tee -a "$GITHUB_STEP_SUMMARY"
+          exit 1
