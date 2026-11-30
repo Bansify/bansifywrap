@@ -141,7 +141,10 @@ editing one Kotlin file and tagging a release; the apps move by changing one
 version string. Under Bubblewrap, the same change is an edit in each generated
 project that the next `update` may revert.
 
-**4. Release plumbing is part of the product.** `twa-release.yml` validates the
+**4. Release plumbing is part of the product.** The workflow waits for JitPack
+to serve the library version before Gradle runs: JitPack builds a tag on the
+first request and answers 404 until it finishes, which otherwise fails the whole
+release with "Could not find com.github.Bansify:bansifywrap".  `twa-release.yml` validates the
 version inputs, installs the SDK platforms it needs, decodes the keystore from
 organisation secrets and refuses to continue if any of the four are missing or
 the alias does not exist, builds APK and AAB with the version passed in as
