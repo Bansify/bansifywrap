@@ -48,8 +48,9 @@
         android:layout_gravity="bottom"
         android:layout_marginBottom="@dimen/bansify_wrap_brand_margin_bottom"
         android:gravity="center"
-        android:letterSpacing="0.01"
+        android:fontFamily="sans-serif"
+        android:letterSpacing="0"
         android:text="@string/bansify_wrap_brand"
         android:textColor="@color/bansify_wrap_brand_color"
-        android:textSize="22sp" />
+        android:textSize="28sp" />
 </FrameLayout>

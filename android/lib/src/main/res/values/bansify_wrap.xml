@@ -1,16 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Every value here can be overridden by the host app in its own
-         values/*.xml; nothing in the library is app specific. -->
+    <!-- Light theme values. values-night/ carries the dark ones, so an app gets
+         the right launch screen without doing anything. Every value here can
+         still be overridden by the host app in its own values/*.xml. -->
 
-    <!-- Near-black, so the mark carries the screen on its own. -->
-    <color name="bansify_wrap_splash_background">#0F0F0F</color>
+    <color name="bansify_wrap_splash_background">#FFFFFF</color>
 
-    <!-- The one line under the mark, and the muted colour used on the
-         update screen. -->
-    <color name="bansify_wrap_brand_color">#B4B4B4</color>
-    <color name="bansify_wrap_name_color">#FFFFFF</color>
-    <color name="bansify_wrap_muted_color">#A1A1AA</color>
+    <!-- The one line under the mark, and the update screen's secondary text. -->
+    <color name="bansify_wrap_brand_color">#5F6368</color>
+    <color name="bansify_wrap_name_color">#111111</color>
+    <color name="bansify_wrap_muted_color">#5F6368</color>
 
     <!-- Identical in every Bansify app. An app can override it, but the point
          of the line is that it does not differ per product. -->
@@ -21,8 +20,8 @@
     <string name="bansify_wrap_update_button">Update</string>
 
     <!-- The mark's box. Apps override with a drawable named
-         bansify_wrap_mark (in drawable-nodpi for a PNG, drawable/ for a
-         vector); the library's fallback is the Bansify logo. -->
+         bansify_wrap_mark (drawable-nodpi for a PNG, drawable/ for a vector);
+         the library's fallback is the Bansify logo. -->
     <dimen name="bansify_wrap_mark_size">112dp</dimen>
     <dimen name="bansify_wrap_brand_margin_bottom">56dp</dimen>
 
@@ -30,6 +29,7 @@
         <item name="android:windowBackground">@color/bansify_wrap_splash_background</item>
         <item name="android:statusBarColor">@color/bansify_wrap_splash_background</item>
         <item name="android:navigationBarColor">@color/bansify_wrap_splash_background</item>
-        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
     </style>
 </resources>

@@ -129,8 +129,9 @@ no way to show a bare mark at a chosen size.
 
 `bansifywrap` draws a real layout instead, modelled on the Google Workspace
 launch screens: the app's mark, transparent background, 112 dp, centred and
-sitting at about 44% of the screen height on `#0F0F0F`, with a single grey
-"Bansify Ecosystem" line 56 dp above the bottom and nothing else. The mark is a
+sitting at about 44% of the screen height on `#FFFFFF` (light) or `#212121`
+(dark), with a single grey "Bansify Ecosystem" line in 28 sp Roboto regular,
+56 dp above the bottom, and nothing else. The mark is a
 drawable the app overrides by name (`bansify_wrap_mark`), which is why the
 launcher icon can be a square badge and the splash can still show the bare
 glyph. Sizes, colours and the line itself are resources, overridable per app.

@@ -103,10 +103,10 @@ Settled, so a redesign is a deliberate decision rather than a drift:
 
 | | Value | Where |
 | --- | --- | --- |
-| Background | `#0F0F0F`, status and navigation bars the same | `bansify_wrap_splash_background` |
+| Background | Light `#FFFFFF`, dark `#212121`; status and navigation bars match | `bansify_wrap_splash_background`, `values-night/` |
 | Mark | 112 dp box, `fitCenter`, transparent background, no frame or clip | `@drawable/bansify_wrap_mark`, `bansify_wrap_mark_size` |
 | Mark position | centred horizontally, centre at ~44% of screen height (44/56 weight split) | `bansify_wrap_splash.xml` |
-| Line under it | "Bansify Ecosystem", 22 sp, `#B4B4B4`, centred, 56 dp above the bottom | `bansify_wrap_brand`, `bansify_wrap_brand_color`, `bansify_wrap_brand_margin_bottom` |
+| Line under it | "Bansify Ecosystem", 28 sp Roboto regular (not bold), light `#5F6368` / dark `#BDBDBD`, centred, 56 dp above the bottom | `bansify_wrap_brand`, `bansify_wrap_brand_color`, `bansify_wrap_brand_margin_bottom` |
 | Dwell | 700 ms, then the TWA launches | `com.bansify.wrap.SPLASH_DURATION_MS` |
 | Shown | once per process | `BansifyLauncherActivity` |
 

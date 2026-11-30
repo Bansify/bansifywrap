@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark theme: same layout, darker surface and lighter text. -->
+    <color name="bansify_wrap_splash_background">#212121</color>
+    <color name="bansify_wrap_brand_color">#BDBDBD</color>
+    <color name="bansify_wrap_name_color">#FFFFFF</color>
+    <color name="bansify_wrap_muted_color">#A1A1AA</color>
+
+    <style name="BansifyWrap.Splash" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@color/bansify_wrap_splash_background</item>
+        <item name="android:statusBarColor">@color/bansify_wrap_splash_background</item>
+        <item name="android:navigationBarColor">@color/bansify_wrap_splash_background</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>

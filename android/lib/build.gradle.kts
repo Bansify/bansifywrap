@@ -51,7 +51,7 @@ afterEvaluate {
                 from(components["release"])
                 groupId = "com.github.Bansify"
                 artifactId = "bansifywrap"
-                version = System.getenv("VERSION_NAME") ?: "1.2.0"
+                version = System.getenv("VERSION_NAME") ?: "1.2.1"
             }
         }
     }

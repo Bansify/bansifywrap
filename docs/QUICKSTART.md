@@ -56,10 +56,12 @@ Every app shows the same line, "Bansify Ecosystem", from the library's own
 `bansify_wrap_brand` string. Do not set it in the app unless a product genuinely
 needs different words.
 
-Colours and sizes live in `res/values/bansify_wrap.xml` in the library
+Colours and sizes live in `res/values/bansify_wrap.xml` (light) and
+`res/values-night/bansify_wrap.xml` (dark) in the library
 (`bansify_wrap_splash_background`, `bansify_wrap_brand_color`,
 `bansify_wrap_mark_size`, `bansify_wrap_brand_margin_bottom`); override any of
-them in the app's own `values/` file with the same name.
+them in the app's own `values/` file with the same name. Do not set the
+background in one theme only: the splash has to stay legible in both.
 
 ## 4. Digital Asset Links are still required
 
