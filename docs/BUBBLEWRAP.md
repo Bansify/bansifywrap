@@ -95,7 +95,7 @@ signing or versioning lands in every app at once.
 | Regeneration | `bubblewrap update` rewrites the project | Nothing to regenerate |
 | Hand edits survive an update | No, documented as unsupported | Yes, there is no update step |
 | Config source | `twa-manifest.json`, derived from the web manifest | App manifest meta-data and app resources |
-| Launch screen | App icon on one background colour, fade out (300 ms default) | Native layout: icon, app name, optional tagline, optional credit line; 700 ms default dwell |
+| Launch screen | Launcher icon on one background colour, fade out (300 ms default) | Native layout: the app's mark alone at ~44% height, one ecosystem line near the bottom; 700 ms default dwell |
 | Brand text on the launch screen | No | Yes, two optional lines |
 | Splash replay on rotation | n/a (browser-owned) | Prevented: once per process |
 | Icon generation | Yes: densities, adaptive, maskable, monochrome | No: mipmaps committed in the app repo |
@@ -124,12 +124,16 @@ a library change and a version bump, not a local edit.
 
 **2. The launch screen.** This is why the project exists. Bubblewrap's splash is
 an image on a background colour, and by web-manifest design the splash image and
-the launcher icon are the same asset — there is no separate splash image to
-supply. `bansifywrap` draws a real layout: a 72 dp icon clipped to an 18 dp
-rounded square, the app name read from the package label, an optional tagline
-under it, and an optional credit line pinned to the bottom. Blank strings hide
-their view, so an app that sets nothing gets a clean screen. Colours are
-resources, overridable by the app.
+the launcher icon are the same asset — background square included — so there is
+no way to show a bare mark at a chosen size.
+
+`bansifywrap` draws a real layout instead, modelled on the Google Workspace
+launch screens: the app's mark, transparent background, 112 dp, centred and
+sitting at about 44% of the screen height on `#0F0F0F`, with a single grey
+"Bansify Ecosystem" line 56 dp above the bottom and nothing else. The mark is a
+drawable the app overrides by name (`bansify_wrap_mark`), which is why the
+launcher icon can be a square badge and the splash can still show the bare
+glyph. Sizes, colours and the line itself are resources, overridable per app.
 
 **3. One fix, five apps.** Changing the fallback strategy or the gate means
 editing one Kotlin file and tagging a release; the apps move by changing one
@@ -170,8 +174,8 @@ here or keep that app on Bubblewrap.
   the thing this library was built to remove.
 - **A `twa-manifest.json` equivalent.** A second config file beside the Android
   manifest would be two places to look; meta-data in the app manifest is one.
-- **Web manifest ingestion.** The splash tagline and credit line do not exist in
-  a web manifest, so the manifest cannot be the single source of truth here.
+- **Web manifest ingestion.** The bare mark and the ecosystem line do not exist
+  in a web manifest, so the manifest cannot be the single source of truth here.
 
 ## When to use which
 
@@ -195,8 +199,9 @@ its release should go through the shared workflow.
    `com.bansify.wrap.BansifyLauncherActivity`, keeping `exported`,
    `launchMode="singleTask"` and the two intent filters.
 4. Move `host` and `startUrl` from `twa-manifest.json` into the
-   `DEFAULT_URL` meta-data; move `launcherName` into `app_name`; add the tagline
-   and credit strings.
+   `DEFAULT_URL` meta-data and `launcherName` into `app_name`.
+5. Copy the app's mark — the transparent-background glyph, not the launcher
+   icon — into `android/app/src/main/res/drawable-nodpi/bansify_wrap_mark.png`.
 5. Copy `themeColor`, `navigationColor` and `backgroundColor` values into the
    app's own `values/bansify_wrap.xml` overrides if they differ from the
    defaults.

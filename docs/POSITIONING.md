@@ -20,10 +20,12 @@ generates a full Android project per app.
 
 Bubblewrap's model breaks down at ecosystem scale for three reasons:
 
-1. **The launch screen is icon-only.** Bubblewrap builds it from the app icon
-   and one background colour, with a fade. Bansify's identity is a mark, a
-   product name, a tagline ("India's Mail") and a credit line ("Made In India By
-   Bansify"). None of that fits in an image drawn from the web manifest icon.
+1. **The launch screen is one image.** Bubblewrap builds it from the launcher
+   icon and one background colour, with a fade — and by web-manifest design the
+   splash image *is* the launcher icon, background square included. Bansify's
+   launch screen wants the opposite: the bare mark on near-black, large, at a
+   chosen height, with one ecosystem line low on the screen. None of that fits
+   in a generated image.
 2. **The project is generated, not written.** `bubblewrap update` regenerates
    the Android project from `twa-manifest.json` and, as its own README warns,
    deletes or overwrites any file added by hand. Every customisation has to be
@@ -50,7 +52,8 @@ A new Bansify app should ship with four small files and nothing else:
 | File | Lines (typical) | What it holds |
 | --- | --- | --- |
 | `android/app/src/main/AndroidManifest.xml` | ~50 | The launcher activity, `DEFAULT_URL`, splash duration, version URL, intent filters |
-| `android/app/src/main/res/values/strings.xml` | ~15 | App name, tagline, credit line, `asset_statements` |
+| `android/app/src/main/res/values/strings.xml` | ~10 | App name, `asset_statements` |
+| `android/app/src/main/res/drawable-nodpi/bansify_wrap_mark.png` | one file | The app's mark, transparent background |
 | `android/app/build.gradle.kts` | ~65 | `applicationId`, `versionCode`/`versionName` from properties, signing from environment |
 | `.github/workflows/build-twa.yml` | ~30 | A `workflow_dispatch` that calls the shared release workflow |
 
@@ -75,7 +78,7 @@ launcher tap
    │
    ├─ BansifyLauncherActivity.onCreate
    │     ├─ Activity recreated? ─────────────────────► launch now
-   │     ├─ draw bansify_wrap_splash: icon, name, tagline, credit
+   │     ├─ draw bansify_wrap_splash: mark at 44% height, brand line at the bottom
    │     └─ VERSION_URL declared?
    │           ├─ no ────────────────────────────────► wait SPLASH_DURATION_MS
    │           └─ yes ─ background fetch, 2.5 s timeouts, fail open
@@ -93,6 +96,23 @@ launcher tap
 
 The splash is shown once per process, not once per Activity, so a rotation or a
 recreated Activity never replays it.
+
+## The launch screen, exactly
+
+Settled, so a redesign is a deliberate decision rather than a drift:
+
+| | Value | Where |
+| --- | --- | --- |
+| Background | `#0F0F0F`, status and navigation bars the same | `bansify_wrap_splash_background` |
+| Mark | 112 dp box, `fitCenter`, transparent background, no frame or clip | `@drawable/bansify_wrap_mark`, `bansify_wrap_mark_size` |
+| Mark position | centred horizontally, centre at ~44% of screen height (44/56 weight split) | `bansify_wrap_splash.xml` |
+| Line under it | "Bansify Ecosystem", 22 sp, `#B4B4B4`, centred, 56 dp above the bottom | `bansify_wrap_brand`, `bansify_wrap_brand_color`, `bansify_wrap_brand_margin_bottom` |
+| Dwell | 700 ms, then the TWA launches | `com.bansify.wrap.SPLASH_DURATION_MS` |
+| Shown | once per process | `BansifyLauncherActivity` |
+
+The app name and tagline are deliberately **not** on this screen: the mark
+carries the identity, and the bottom line is the same in every app. An app that
+wants the old two-line layout overrides the layout resource.
 
 ## Position
 
@@ -135,8 +155,9 @@ native launch screen, instead of a generated project.
 Written down so they are not re-litigated in every pull request:
 
 - **Not a PWA generator.** The library does not read a web manifest. Name,
-  tagline, icons and URL are declared by the app, on purpose: the splash text is
-  not in any manifest, and a second source of truth would drift.
+  mark, icons and URL are declared by the app, on purpose: the mark and the
+  ecosystem line are not in any manifest, and a second source of truth would
+  drift.
 - **Not an icon pipeline.** Mipmaps are committed in the app repo. There is no
   `bubblewrap`-style icon generation.
 - **Not a Play Console publisher.** The workflow builds and releases on GitHub;

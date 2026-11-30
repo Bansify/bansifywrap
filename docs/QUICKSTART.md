@@ -35,19 +35,33 @@ In the app's `AndroidManifest.xml`, inside `<application>`:
 </activity>
 ```
 
-## 2. Set the two optional lines
+## 2. Add the mark
 
-In the app's `res/values/strings.xml` (a blank value hides the line):
+The launch screen shows the app's **mark** — the glyph on its own, no background
+square — not the launcher icon. The library ships a Bansify fallback; an app
+overrides it by declaring a drawable with the same name:
 
-```xml
-<string name="bansify_wrap_tagline">India\'s Accounts</string>
-<string name="bansify_wrap_credit">Made In India By Bansify</string>
+```
+android/app/src/main/res/drawable-nodpi/bansify_wrap_mark.png
 ```
 
-Colours live in `res/values/bansify_wrap.xml` in the library; override any of
+Use the transparent-background layer from `Bansify/icons`
+(`mipmap-*/ic_launcher_foreground.png`), cropped to the glyph and exported at
+512 px. A vector works too: put `bansify_wrap_mark.xml` in `res/drawable/`
+instead.
+
+## 3. The line under it
+
+Every app shows the same line, "Bansify Ecosystem", from the library's own
+`bansify_wrap_brand` string. Do not set it in the app unless a product genuinely
+needs different words.
+
+Colours and sizes live in `res/values/bansify_wrap.xml` in the library
+(`bansify_wrap_splash_background`, `bansify_wrap_brand_color`,
+`bansify_wrap_mark_size`, `bansify_wrap_brand_margin_bottom`); override any of
 them in the app's own `values/` file with the same name.
 
-## 3. Digital Asset Links are still required
+## 4. Digital Asset Links are still required
 
 The toolbar disappears only when the site publishes `assetlinks.json` with the
 app's package name and the SHA-256 of the **release** certificate. Without it,

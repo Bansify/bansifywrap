@@ -1,51 +1,55 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- The branded launch screen: the app's mark alone on the splash background,
+     with one ecosystem line pinned to the bottom.
+
+     Deliberately close to the Google Workspace launch screens: a large mark
+     sitting a little above centre, a single grey line low on the screen, and
+     nothing else. No app name, no tagline — the mark is the identity.
+
+     The mark is @drawable/bansify_wrap_mark. The library ships a Bansify
+     fallback; an app overrides it by declaring a drawable with the same name,
+     so no app asset ever lives here. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/bansify_wrap_splash_background">
 
+    <!-- 44 / 56 puts the mark's centre at about 44% of the screen height,
+         which is where the Workspace splash sits it. -->
     <LinearLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:gravity="center_horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
         android:orientation="vertical">
 
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="44" />
+
         <ImageView
-            android:id="@+id/bansify_wrap_icon"
-            android:layout_width="72dp"
-            android:layout_height="72dp"
-            android:background="@drawable/bansify_wrap_icon_frame"
+            android:id="@+id/bansify_wrap_mark"
+            android:layout_width="@dimen/bansify_wrap_mark_size"
+            android:layout_height="@dimen/bansify_wrap_mark_size"
+            android:layout_gravity="center_horizontal"
             android:contentDescription="@null"
-            android:scaleType="centerCrop" />
+            android:scaleType="fitCenter"
+            android:src="@drawable/bansify_wrap_mark" />
 
-        <TextView
-            android:id="@+id/bansify_wrap_name"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="18dp"
-            android:textColor="@color/bansify_wrap_name_color"
-            android:textSize="20sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/bansify_wrap_tagline"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:textColor="@color/bansify_wrap_muted_color"
-            android:textSize="12.5sp" />
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="56" />
     </LinearLayout>
 
     <TextView
-        android:id="@+id/bansify_wrap_credit"
+        android:id="@+id/bansify_wrap_brand"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
-        android:layout_marginBottom="24dp"
+        android:layout_marginBottom="@dimen/bansify_wrap_brand_margin_bottom"
         android:gravity="center"
-        android:letterSpacing="0.14"
-        android:textAllCaps="true"
-        android:textColor="@color/bansify_wrap_credit_color"
-        android:textSize="10.5sp" />
+        android:letterSpacing="0.01"
+        android:text="@string/bansify_wrap_brand"
+        android:textColor="@color/bansify_wrap_brand_color"
+        android:textSize="22sp" />
 </FrameLayout>

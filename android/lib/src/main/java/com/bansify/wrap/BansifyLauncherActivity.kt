@@ -13,7 +13,7 @@ import com.google.androidbrowserhelper.trusted.TwaLauncher
 
 /**
  * Launches the site as a Trusted Web Activity, with a branded native launch
- * screen in front of it.
+ * screen in front of it: the app's mark alone, and one ecosystem line below it.
  *
  * The toolbar stays hidden only while Digital Asset Links verify; when they do
  * not, the browser shows its own toolbar. When no Trusted Web Activity browser
@@ -78,10 +78,8 @@ open class BansifyLauncherActivity : LauncherActivity() {
 
     private fun showUpdateScreen() {
         setContentView(R.layout.bansify_wrap_update)
-        findViewById<ImageView>(R.id.bansify_wrap_update_icon).apply {
-            setImageDrawable(packageManager.getApplicationIcon(packageName))
-            clipToOutline = true
-        }
+        findViewById<ImageView>(R.id.bansify_wrap_update_icon)
+            .setImageResource(R.drawable.bansify_wrap_mark)
         findViewById<TextView>(R.id.bansify_wrap_update_title).text =
             applicationInfo.loadLabel(packageManager)
         findViewById<TextView>(R.id.bansify_wrap_update_message).text =
@@ -96,16 +94,16 @@ open class BansifyLauncherActivity : LauncherActivity() {
         return Uri.parse(configured ?: "market://details?id=$packageName")
     }
 
+    /**
+     * The mark is a drawable the app overrides by name, not the launcher icon:
+     * the launcher icon carries its own background square, and the launch
+     * screen wants the bare mark on the splash colour.
+     */
     private fun bindBranding() {
-        val icon = findViewById<ImageView>(R.id.bansify_wrap_icon)
-        icon.setImageDrawable(packageManager.getApplicationIcon(packageName))
-        icon.clipToOutline = true
+        findViewById<ImageView>(R.id.bansify_wrap_mark)
+            .setImageResource(R.drawable.bansify_wrap_mark)
 
-        findViewById<TextView>(R.id.bansify_wrap_name).text =
-            applicationInfo.loadLabel(packageManager)
-
-        bindOptionalText(R.id.bansify_wrap_tagline, R.string.bansify_wrap_tagline)
-        bindOptionalText(R.id.bansify_wrap_credit, R.string.bansify_wrap_credit)
+        bindOptionalText(R.id.bansify_wrap_brand, R.string.bansify_wrap_brand)
     }
 
     /** Blank strings hide the view, so an app that sets none gets a clean screen. */

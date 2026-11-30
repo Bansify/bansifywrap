@@ -2,18 +2,29 @@
 <resources>
     <!-- Every value here can be overridden by the host app in its own
          values/*.xml; nothing in the library is app specific. -->
-    <color name="bansify_wrap_splash_background">#131314</color>
+
+    <!-- Near-black, so the mark carries the screen on its own. -->
+    <color name="bansify_wrap_splash_background">#0F0F0F</color>
+
+    <!-- The one line under the mark, and the muted colour used on the
+         update screen. -->
+    <color name="bansify_wrap_brand_color">#B4B4B4</color>
     <color name="bansify_wrap_name_color">#FFFFFF</color>
     <color name="bansify_wrap_muted_color">#A1A1AA</color>
-    <color name="bansify_wrap_credit_color">#71717A</color>
 
-    <!-- Blank hides the line, so an app that sets nothing gets a clean screen. -->
-    <string name="bansify_wrap_tagline"></string>
-    <string name="bansify_wrap_credit"></string>
+    <!-- Identical in every Bansify app. An app can override it, but the point
+         of the line is that it does not differ per product. -->
+    <string name="bansify_wrap_brand">Bansify Ecosystem</string>
 
     <!-- Shown only when VERSION_URL reports a higher minimumVersionCode. -->
     <string name="bansify_wrap_update_message">A newer version of this app is required to continue.</string>
     <string name="bansify_wrap_update_button">Update</string>
+
+    <!-- The mark's box. Apps override with a drawable named
+         bansify_wrap_mark (in drawable-nodpi for a PNG, drawable/ for a
+         vector); the library's fallback is the Bansify logo. -->
+    <dimen name="bansify_wrap_mark_size">112dp</dimen>
+    <dimen name="bansify_wrap_brand_margin_bottom">56dp</dimen>
 
     <style name="BansifyWrap.Splash" parent="Theme.AppCompat.NoActionBar">
         <item name="android:windowBackground">@color/bansify_wrap_splash_background</item>

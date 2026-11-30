@@ -8,9 +8,9 @@ only carries its identity: package name, launch URL, icons and a few strings.
 
 ## Why
 
-- **One launch screen, defined in Android.** The branded splash (mark, app name,
-  tagline, credit line) is a real View, so it appears instantly and never flashes
-  the web page first.
+- **One launch screen, defined in Android.** The branded splash — the app's own
+  mark, alone, with one "Bansify Ecosystem" line low on the screen — is a real
+  View, so it appears instantly and never flashes the web page first.
 - **One place to fix things.** Edge-to-edge insets, the version gate and the
   fallback strategy are handled once for every app.
 - **Fast builds.** No project generation step: the app repo runs Gradle and

@@ -15,11 +15,11 @@
 
         <ImageView
             android:id="@+id/bansify_wrap_update_icon"
-            android:layout_width="64dp"
-            android:layout_height="64dp"
-            android:background="@drawable/bansify_wrap_icon_frame"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
             android:contentDescription="@null"
-            android:scaleType="centerCrop" />
+            android:scaleType="fitCenter"
+            android:src="@drawable/bansify_wrap_mark" />
 
         <TextView
             android:id="@+id/bansify_wrap_update_title"
